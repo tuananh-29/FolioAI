@@ -1,0 +1,17 @@
+{% extends "base_app.html" %}
+{% block title %}AI Assistant{% endblock %}
+{% block content %}
+<div class="page-head"><div><h1>AI Assistant</h1><p>Nhờ Gemini viết lại headline, phần giới thiệu hoặc trả lời câu hỏi về portfolio của bạn.</p></div></div>
+<div class="cols cols-even">
+  <form class="card" hx-post="{% url 'assistant_run' %}" hx-target="#assistant-result" hx-indicator="#assistant-loading">
+    {% csrf_token %}
+    {% include "components/form_fields.html" %}
+    <button class="btn btn-primary" type="submit">Chạy <span id="assistant-loading" class="htmx-indicator">· đang xử lý…</span></button>
+  </form>
+  <div class="card">
+    <h3>Kết quả</h3>
+    <p class="card-sub">Bạn có thể sao chép hoặc áp dụng trực tiếp.</p>
+    <div id="assistant-result"><div class="empty">Chưa có kết quả.</div></div>
+  </div>
+</div>
+{% endblock %}

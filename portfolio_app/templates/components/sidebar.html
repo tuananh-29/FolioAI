@@ -1,0 +1,41 @@
+<aside class="sidebar">
+  <a class="brand" href="{% url 'workspace_dashboard' %}"><span class="brand-mark"></span>Folio AI</a>
+
+  <div class="nav-group">
+    <div class="nav-label">Tổng quan</div>
+    <a class="nav-link {% if active == 'dashboard' %}active{% endif %}" href="{% url 'workspace_dashboard' %}"><span class="dot"></span>Dashboard</a>
+    <a class="nav-link {% if active == 'editor' %}active{% endif %}" href="{% url 'editor' %}"><span class="dot"></span>Portfolio Editor</a>
+  </div>
+
+  <div class="nav-group">
+    <div class="nav-label">Nội dung</div>
+    <a class="nav-link {% if active == 'profile' %}active{% endif %}" href="{% url 'profile' %}"><span class="dot"></span>Thông tin cá nhân</a>
+    <a class="nav-link {% if active == 'projects' %}active{% endif %}" href="{% url 'project_list' %}"><span class="dot"></span>Projects</a>
+    <a class="nav-link {% if active == 'skills' %}active{% endif %}" href="{% url 'skill_list' %}"><span class="dot"></span>Skills</a>
+    <a class="nav-link {% if active == 'certificates' %}active{% endif %}" href="{% url 'certificate_list' %}"><span class="dot"></span>Certificates</a>
+  </div>
+
+  <div class="nav-group">
+    <div class="nav-label">AI & SEO</div>
+    <a class="nav-link {% if active == 'assistant' %}active{% endif %}" href="{% url 'assistant' %}"><span class="dot"></span>AI Assistant</a>
+    <a class="nav-link {% if active == 'seo' %}active{% endif %}" href="{% url 'seo' %}"><span class="dot"></span>AI Review & SEO</a>
+  </div>
+
+  <div class="nav-group">
+    <div class="nav-label">Xuất bản</div>
+    <a class="nav-link {% if active == 'gallery' %}active{% endif %}" href="{% url 'template_gallery' %}"><span class="dot"></span>Template Gallery</a>
+    <a class="nav-link {% if active == 'analytics' %}active{% endif %}" href="{% url 'analytics' %}"><span class="dot"></span>Analytics</a>
+    <a class="nav-link {% if active == 'versions' %}active{% endif %}" href="{% url 'versions' %}"><span class="dot"></span>Version History</a>
+    <a class="nav-link {% if active == 'settings' %}active{% endif %}" href="{% url 'settings' %}"><span class="dot"></span>Settings</a>
+  </div>
+
+  <div class="sidebar-foot">
+    <strong>{{ portfolio.user.get_full_name|default:portfolio.user.username }}</strong>
+    <a href="{% url 'public_portfolio' portfolio.slug %}" target="_blank" rel="noopener">/u/{{ portfolio.slug }}/</a>
+    {% if user.is_authenticated %}
+    <form method="post" action="{% url 'logout' %}">{% csrf_token %}<button class="btn btn-sm btn-block" type="submit">Đăng xuất</button></form>
+    {% else %}
+    <form><a class="btn btn-sm btn-primary btn-block" href="{% url 'login' %}">Đăng nhập</a></form>
+    {% endif %}
+  </div>
+</aside>

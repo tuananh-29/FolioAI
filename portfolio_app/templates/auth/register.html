@@ -1,0 +1,19 @@
+{% extends "base_public.html" %}
+{% block title %}Đăng ký · Folio AI{% endblock %}
+{% block body %}
+<div class="auth-wrap">
+  {% include "auth/_side.html" %}
+  <main class="auth-main">
+    <div class="auth-card">
+      <h1>Tạo tài khoản</h1>
+      <p class="sub">Portfolio của bạn được tạo tự động ngay sau khi đăng ký.</p>
+      <form method="post">
+        {% csrf_token %}
+        {% include "components/form_fields.html" %}
+        <button class="btn btn-primary btn-block" type="submit">Đăng ký</button>
+      </form>
+      <p class="auth-alt">Đã có tài khoản? <a href="{% url 'login' %}">Đăng nhập</a></p>
+    </div>
+  </main>
+</div>
+{% endblock %}

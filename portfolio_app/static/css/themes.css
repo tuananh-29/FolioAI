@@ -1,0 +1,69 @@
+/* Public portfolio themes (CSS thuần, không dùng framework) */
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; line-height: 1.6; -webkit-font-smoothing: antialiased; }
+a { color: inherit; }
+h1, h2, h3, p { margin: 0; }
+.pf-chip { display: inline-block; padding: 3px 10px; border-radius: 999px; font-size: 12px; font-weight: 600; }
+.pf-proj-img { width: 100%; border-radius: 10px; margin: 12px 0 4px; display: block; }
+
+/* Theme 1 — Minimalist Clean */
+.t1 { background: #fbfaf6; color: #16181a; }
+.t1 .wrap { max-width: 760px; margin: 0 auto; padding: 64px 24px 80px; }
+.t1 .tag { font-size: 12px; text-transform: uppercase; letter-spacing: .14em; font-weight: 700; color: #0b6b5d; margin-bottom: 14px; }
+.t1 header { border-bottom: 1px solid #e7e5de; padding-bottom: 28px; margin-bottom: 40px; }
+.t1 h1 { font-size: 44px; letter-spacing: -0.04em; line-height: 1.05; }
+.t1 .headline { font-size: 20px; color: #4a4f55; margin-top: 10px; }
+.t1 .bio { color: #6b7076; margin-top: 12px; }
+.t1 .contact { display: flex; gap: 18px; flex-wrap: wrap; margin-top: 18px; font-size: 14px; color: #4a4f55; }
+.t1 h2 { font-size: 12px; text-transform: uppercase; letter-spacing: .14em; color: #8a8f96; margin-bottom: 18px; }
+.t1 section { margin-bottom: 44px; }
+.t1 .proj { border-left: 3px solid #3fd8c0; padding-left: 18px; margin-bottom: 28px; }
+.t1 .proj h3 { font-size: 20px; letter-spacing: -0.02em; }
+.t1 .proj p { color: #4a4f55; margin: 6px 0 10px; }
+.t1 .proj .pf-chip { background: #efede6; color: #4a4f55; }
+.t1 .proj .links { margin-top: 8px; font-size: 14px; display: flex; gap: 14px; flex-wrap: wrap; }
+.t1 .skills { display: flex; gap: 8px; flex-wrap: wrap; }
+.t1 .skill { border: 1px solid #d6d3c9; border-radius: 999px; padding: 5px 14px; font-size: 14px; }
+.t1 .cert { font-size: 14px; padding: 6px 0; border-bottom: 1px solid #efede6; }
+
+/* Theme 2 — Modern Developer */
+.t2 { background: #101214; color: #e8eaec; font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+.t2 .wrap { max-width: 980px; margin: 0 auto; padding: 48px 24px 72px; }
+.t2 .tag { font-size: 12px; color: #3fd8c0; margin-bottom: 14px; }
+.t2 .hero { background: #181b1e; border: 1px solid #272b2f; border-radius: 16px; padding: 32px; margin-bottom: 20px; }
+.t2 h1 { font-size: 32px; color: #3fd8c0; letter-spacing: -0.02em; }
+.t2 .headline { margin-top: 8px; color: #b9bdc2; }
+.t2 .contact { margin-top: 16px; display: flex; gap: 16px; flex-wrap: wrap; font-size: 12px; color: #7be8d6; }
+.t2 .cols { display: grid; grid-template-columns: 2fr 1fr; gap: 20px; }
+.t2 h2 { color: #3fd8c0; font-size: 14px; margin-bottom: 12px; }
+.t2 .card { background: #181b1e; border: 1px solid #272b2f; border-radius: 12px; padding: 20px; margin-bottom: 14px; }
+.t2 .card h3 { font-size: 16px; color: #fff; }
+.t2 .card p { font-size: 13.5px; color: #b9bdc2; margin: 8px 0 12px; }
+.t2 .card .pf-chip { background: #12332e; color: #7be8d6; }
+.t2 .skill-row { margin-bottom: 14px; font-size: 12px; }
+.t2 .skill-row div:first-child { display: flex; justify-content: space-between; margin-bottom: 5px; }
+.t2 .meter { height: 5px; background: #2a2e32; border-radius: 99px; overflow: hidden; }
+.t2 .meter i { display: block; height: 100%; background: #3fd8c0; }
+.t2 .cert { font-size: 12.5px; color: #b9bdc2; margin-bottom: 8px; }
+@media (max-width: 720px) { .t2 .cols { grid-template-columns: 1fr; } }
+
+/* Theme 3 — Creative Bento */
+.t3 { background: #f6f1e4; color: #1c1917; }
+.t3 .wrap { max-width: 1040px; margin: 0 auto; padding: 40px 20px 64px; }
+.t3 .tag { font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: .14em; color: #0b6b5d; margin-bottom: 14px; }
+.t3 .bento { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.t3 .tile { background: #fff; border: 2px solid #1c1917; border-radius: 24px; padding: 24px; box-shadow: 4px 4px 0 #1c1917; }
+.t3 .w2 { grid-column: span 2; }
+.t3 .mint { background: #3fd8c0; }
+.t3 .ink { background: #1c1917; color: #fff; }
+.t3 h1 { font-size: 38px; font-weight: 900; letter-spacing: -0.04em; line-height: 1.05; }
+.t3 .headline { margin-top: 8px; font-weight: 700; color: #0b6b5d; }
+.t3 .bio { margin-top: 12px; color: #57534e; font-size: 14.5px; }
+.t3 h2 { font-size: 18px; font-weight: 800; margin-bottom: 10px; }
+.t3 .tile h3 { font-size: 20px; font-weight: 800; margin: 8px 0 6px; }
+.t3 .tile p { font-size: 14px; color: #57534e; }
+.t3 .pf-chip { background: #f6e9b6; }
+.t3 .skills { display: flex; gap: 6px; flex-wrap: wrap; }
+.t3 .skill { background: #fff; border: 1.5px solid #1c1917; border-radius: 12px; padding: 3px 10px; font-size: 13px; font-weight: 700; color: #1c1917; }
+.t3 .muted { font-size: 13px; opacity: .8; }
+@media (max-width: 720px) { .t3 .bento { grid-template-columns: 1fr; } .t3 .w2 { grid-column: auto; } }

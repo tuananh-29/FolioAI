@@ -1,0 +1,55 @@
+{% extends "base_app.html" %}
+{% block title %}Portfolio Editor{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div><h1>Portfolio Editor</h1><p>Chỉnh nhanh cài đặt, xem trước trực tiếp và gọi AI Review cho từng dự án.</p></div>
+  <div class="page-actions">
+    <a class="btn" href="{% url 'project_list' %}">Sửa dự án</a>
+    <a class="btn" href="{% url 'profile' %}">Sửa thông tin</a>
+  </div>
+</div>
+
+<div class="editor-split" x-data="{ width: '100%' }">
+  <div class="stack">
+    {% include "editor/partials/seo_score_panel.html" %}
+
+    <form class="card" hx-post="{% url 'update_settings_htmx' %}" hx-trigger="change" hx-swap="none">
+      {% csrf_token %}
+      <h3>Template & quyền riêng tư</h3>
+      <p class="card-sub">Đổi giao diện vẫn giữ nguyên dữ liệu.</p>
+      <div class="field">
+        <label>Template</label>
+        <select class="input" name="template_choice">
+          {% for code, label in portfolio.THEME_CHOICES %}<option value="{{ code }}" {% if portfolio.template_choice == code %}selected{% endif %}>{{ label }}</option>{% endfor %}
+        </select>
+      </div>
+      {% include "components/settings_fields.html" %}
+    </form>
+
+    <div class="card">
+      <h3>Dự án & Gemini AI Review</h3>
+      <p class="card-sub">Nhận xét và bản viết lại có số liệu cho từng dự án.</p>
+      {% for proj in projects %}
+      <div class="row-item" style="display:block">
+        <div style="display:flex;justify-content:space-between;gap:10px;align-items:flex-start">
+          <div><h4>{{ proj.title }}</h4><p>{{ proj.description|truncatechars:120 }}</p></div>
+          <button class="btn btn-sm btn-primary" hx-post="{% url 'ai_review_project_htmx' proj.id %}" hx-target="#ai-box-{{ proj.id }}">AI Review</button>
+        </div>
+        <div id="ai-box-{{ proj.id }}"></div>
+      </div>
+      {% empty %}<div class="empty">Chưa có dự án. <a href="{% url 'project_create' %}">Thêm dự án</a></div>{% endfor %}
+    </div>
+  </div>
+
+  <div>
+    <div class="preview-tools">
+      <button class="btn btn-sm" :class="{ 'btn-primary': width === '100%' }" @click="width = '100%'">Desktop</button>
+      <button class="btn btn-sm" :class="{ 'btn-primary': width === '768px' }" @click="width = '768px'">Tablet</button>
+      <button class="btn btn-sm" :class="{ 'btn-primary': width === '375px' }" @click="width = '375px'">Mobile</button>
+    </div>
+    <div class="preview-frame" :style="'width:' + width">
+      <iframe data-preview src="{% url 'internal_preview_view' %}" title="Xem trước portfolio"></iframe>
+    </div>
+  </div>
+</div>
+{% endblock %}

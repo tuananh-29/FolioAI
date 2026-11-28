@@ -1,0 +1,12 @@
+{% extends "components/crud_list.html" %}
+{% block page_title %}Skills{% endblock %}
+{% block heading %}Skills{% endblock %}
+{% block subheading %}Kỹ năng và mức thành thạo.{% endblock %}
+{% block add_url %}{% url 'skill_create' %}{% endblock %}
+{% block edit_url %}{% url 'skill_edit' item.pk %}{% endblock %}
+{% block delete_url %}{% url 'skill_delete' item.pk %}{% endblock %}
+{% block item %}
+<h4>{{ item.name }} <span class="chip" style="margin-left:6px">{{ item.get_category_display }}</span></h4>
+<div class="bar" style="width:240px;margin-top:10px"><i style="width:{{ item.proficiency }}%"></i></div>
+<p>{{ item.proficiency }}%</p>
+{% endblock %}

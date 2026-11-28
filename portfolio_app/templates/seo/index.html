@@ -1,0 +1,29 @@
+{% extends "base_app.html" %}
+{% block title %}AI Review & SEO{% endblock %}
+{% block content %}
+<div class="page-head"><div><h1>AI Review & tối ưu SEO</h1><p>Chấm điểm SEO, chỉnh thông tin meta và để AI review từng dự án.</p></div></div>
+<div class="cols">
+  <div class="stack">
+    <form method="post" class="card">
+      {% csrf_token %}
+      <h3>Thông tin SEO</h3><p class="card-sub">Hiển thị trên Google và khi chia sẻ link.</p>
+      {% include "components/form_fields.html" %}
+      <button class="btn btn-primary" type="submit">Lưu SEO</button>
+    </form>
+
+    <div class="card">
+      <h3>AI Review từng dự án</h3><p class="card-sub">Gemini nhận xét như nhà tuyển dụng và gợi ý bản viết lại.</p>
+      {% for proj in projects %}
+      <div class="row-item" style="display:block">
+        <div style="display:flex;justify-content:space-between;gap:10px;align-items:flex-start">
+          <div><h4>{{ proj.title }}</h4><p>{{ proj.description|truncatechars:120 }}</p></div>
+          <button class="btn btn-sm btn-primary" hx-post="{% url 'ai_review_project_htmx' proj.id %}" hx-target="#ai-box-{{ proj.id }}">AI Review</button>
+        </div>
+        <div id="ai-box-{{ proj.id }}"></div>
+      </div>
+      {% empty %}<div class="empty">Chưa có dự án. <a href="{% url 'project_create' %}">Thêm dự án</a></div>{% endfor %}
+    </div>
+  </div>
+  <div>{% include "editor/partials/seo_score_panel.html" %}</div>
+</div>
+{% endblock %}

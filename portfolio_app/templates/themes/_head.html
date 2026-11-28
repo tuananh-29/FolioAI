@@ -1,0 +1,11 @@
+{% load static %}
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{{ portfolio_data.meta_title }}</title>
+<meta name="description" content="{{ portfolio_data.meta_description }}">
+<meta name="keywords" content="{{ portfolio_data.seo_keywords }}">
+<meta property="og:type" content="website">
+<meta property="og:title" content="{{ portfolio_data.meta_title }}">
+<meta property="og:description" content="{{ portfolio_data.meta_description }}">
+<meta property="og:image" content="{{ portfolio_data.og_image_url }}">
+<link rel="stylesheet" href="{% static 'css/themes.css' %}">

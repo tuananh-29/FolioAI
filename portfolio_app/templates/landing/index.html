@@ -1,0 +1,100 @@
+{% extends "base_public.html" %}
+{% block title %}Folio AI — Portfolio chuyên nghiệp, tối ưu SEO bằng AI{% endblock %}
+
+{% block body %}
+<nav class="site-nav">
+  <a class="brand" href="{% url 'landing' %}"><span class="brand-mark"></span>Folio AI</a>
+  <ul>
+    <li><a href="#top">Trang chủ</a></li>
+    <li><a href="#features">Tính năng</a></li>
+    <li><a href="#demo">Xem thử</a></li>
+    <li><a href="#how">Quy trình</a></li>
+  </ul>
+  <div class="nav-actions">
+    {% if user.is_authenticated %}
+      <a class="btn btn-primary" href="{% url 'workspace_dashboard' %}">Vào Dashboard</a>
+    {% else %}
+      <a class="btn btn-ghost" href="{% url 'register' %}">Đăng ký</a>
+      <a class="btn btn-primary" href="{% url 'login' %}">Đăng nhập</a>
+    {% endif %}
+  </div>
+</nav>
+
+<header class="hero" id="top" x-data="{ mode: 'free' }">
+  <h1>Biến hồ sơ của bạn thành portfolio <span class="mark">sẵn sàng tuyển dụng</span></h1>
+  <p class="lead">Nhập thông tin một lần. Folio AI giúp bạn viết lại nội dung, chấm điểm SEO, chọn template và theo dõi lượt xem.</p>
+
+  <form class="prompt" method="get" action="{% url 'assistant' %}">
+    <textarea name="q" placeholder="Mô tả điều bạn cần, ví dụ: viết lại headline cho vị trí Backend Developer…" required></textarea>
+    <input type="hidden" name="mode" :value="mode">
+    <div class="prompt-bar">
+      <div class="prompt-chips">
+        <button type="button" class="prompt-chip" :class="{ on: mode === 'headline' }" @click="mode = 'headline'">Viết headline</button>
+        <button type="button" class="prompt-chip" :class="{ on: mode === 'bio' }" @click="mode = 'bio'">Viết phần giới thiệu</button>
+        <button type="button" class="prompt-chip" :class="{ on: mode === 'free' }" @click="mode = 'free'">Yêu cầu tự do</button>
+      </div>
+      <button class="btn btn-primary" type="submit">Chạy &rarr;</button>
+    </div>
+  </form>
+  <p class="scroll-hint">Hoặc cuộn xuống để xem Folio AI làm được gì</p>
+</header>
+
+<section class="section" id="demo" style="padding-top:0">
+  <div class="window">
+    <div class="window-bar"><i></i><i></i><i></i><span>{% if demo_portfolio %}/u/{{ demo_portfolio.slug }}/{% else %}portfolio-demo{% endif %}</span></div>
+    {% if demo_portfolio %}
+      <iframe src="{% url 'public_portfolio' demo_portfolio.slug %}" title="Portfolio demo" loading="lazy"></iframe>
+    {% else %}
+      <div class="window-empty">Chưa có portfolio nào được xuất bản để xem thử.</div>
+    {% endif %}
+  </div>
+</section>
+
+<section class="section" id="features">
+  <div class="section-head">
+    <span class="eyebrow">Tính năng</span>
+    <h2>Mọi thứ cho một portfolio đáng tin cậy</h2>
+    <p>Từ nhập liệu, viết nội dung đến xuất bản và đo lường, gói gọn trong một nơi.</p>
+  </div>
+  <div class="features">
+    <div class="feature"><span class="num">01</span><h3>Portfolio Editor</h3><p>Sửa nội dung và xem trước trực tiếp trên desktop, tablet, mobile.</p></div>
+    <div class="feature"><span class="num">02</span><h3>AI Assistant</h3><p>Viết lại headline, phần giới thiệu và mô tả dự án bằng Gemini.</p></div>
+    <div class="feature"><span class="num">03</span><h3>AI Review & SEO</h3><p>Chấm điểm SEO theo tiêu chí rõ ràng và áp dụng gợi ý chỉ với một lần bấm.</p></div>
+    <div class="feature"><span class="num">04</span><h3>Template Gallery</h3><p>Đổi giao diện bất kỳ lúc nào mà vẫn giữ nguyên dữ liệu.</p></div>
+    <div class="feature"><span class="num">05</span><h3>Analytics</h3><p>Theo dõi lượt xem theo ngày để biết portfolio có đang được chú ý.</p></div>
+    <div class="feature"><span class="num">06</span><h3>Version History</h3><p>Lưu snapshot và khôi phục về bất kỳ phiên bản trước đó.</p></div>
+  </div>
+</section>
+
+<section class="section" id="how" style="padding-top:20px">
+  <div class="section-head">
+    <span class="eyebrow">Quy trình</span>
+    <h2>Ba bước để có portfolio hoàn chỉnh</h2>
+  </div>
+  <div class="steps">
+    <div class="step"><b>1</b><h3>Nhập hồ sơ</h3><p>Thêm thông tin cá nhân, dự án, kỹ năng và chứng chỉ.</p></div>
+    <div class="step"><b>2</b><h3>Tối ưu bằng AI</h3><p>Nhận xét như một nhà tuyển dụng và áp dụng bản viết lại có số liệu.</p></div>
+    <div class="step"><b>3</b><h3>Xuất bản</h3><p>Chọn template, bật công khai và chia sẻ đường dẫn của bạn.</p></div>
+  </div>
+</section>
+
+<section class="section" style="padding-top:20px">
+  <div class="cta">
+    <h2>Bắt đầu xây portfolio của bạn hôm nay</h2>
+    {% if user.is_authenticated %}
+      <a class="btn btn-mint" href="{% url 'workspace_dashboard' %}">Vào Dashboard</a>
+    {% else %}
+      <a class="btn btn-mint" href="{% url 'register' %}">Tạo tài khoản miễn phí</a>
+    {% endif %}
+  </div>
+</section>
+
+<footer class="site-footer">
+  <span>&copy; Folio AI</span>
+  <span><a href="{% url 'django.contrib.sitemaps.views.sitemap' %}">Sitemap</a></span>
+</footer>
+{% endblock %}
+
+{% block scripts %}
+<script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+{% endblock %}

@@ -1,0 +1,2 @@
+{% if error %}<div class="form-error">{{ error }}</div>
+{% else %}<div class="message">Đã cập nhật {% if target == "headline" %}Headline{% else %}phần giới thiệu{% endif %}. Một snapshot sao lưu đã được tạo, bạn có thể khôi phục trong Version History.</div>{% endif %}

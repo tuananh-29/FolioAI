@@ -1,0 +1,60 @@
+{% extends "base_app.html" %}
+{% block title %}Dashboard{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div>
+    <h1>Xin chào, {{ portfolio.user.first_name|default:portfolio.user.username }}</h1>
+    <p>{{ portfolio.headline }}</p>
+  </div>
+  <div class="page-actions">
+    <a class="btn" href="{% url 'public_portfolio' portfolio.slug %}" target="_blank" rel="noopener">Xem portfolio</a>
+    <a class="btn btn-primary" href="{% url 'editor' %}">Mở Editor</a>
+  </div>
+</div>
+
+<div class="stats">
+  <div class="stat"><small>Lượt xem 7 ngày</small><b>{{ views_7d }}</b></div>
+  <div class="stat"><small>Lượt xem 30 ngày</small><b>{{ views_30d }}</b></div>
+  <div class="stat"><small>Dự án</small><b>{{ project_count }}</b></div>
+  <div class="stat"><small>Kỹ năng / Chứng chỉ</small><b>{{ skill_count }} / {{ certificate_count }}</b></div>
+</div>
+
+<div class="cols">
+  <div class="stack">
+    <div class="card">
+      <div class="page-head" style="margin-bottom:6px"><h3>Dự án gần đây</h3><a class="btn btn-sm" href="{% url 'project_list' %}">Quản lý</a></div>
+      {% for p in projects %}
+      <div class="row-item"><div><h4>{{ p.title }}</h4><p>{{ p.description|truncatechars:110 }}</p></div><span class="chip">{{ p.tech_stack|truncatechars:24 }}</span></div>
+      {% empty %}
+      <div class="empty">Chưa có dự án nào. <a href="{% url 'project_create' %}">Thêm dự án đầu tiên</a></div>
+      {% endfor %}
+    </div>
+
+    <div class="card">
+      <div class="page-head" style="margin-bottom:6px"><h3>Phiên bản gần đây</h3><a class="btn btn-sm" href="{% url 'versions' %}">Tất cả</a></div>
+      {% for v in versions %}
+      <div class="row-item"><div><h4>{{ v.version_name }}</h4><p>{{ v.created_at|date:"d/m/Y H:i" }}</p></div></div>
+      {% empty %}<div class="empty">Chưa có snapshot.</div>{% endfor %}
+    </div>
+  </div>
+
+  <div class="stack">
+    <div class="card">
+      <h3>Điểm SEO</h3>
+      <p class="card-sub">{{ seo_report.grade }}</p>
+      <div class="score"><span class="score-num {% if seo_report.total_score >= 85 %}score-ok{% else %}score-low{% endif %}">{{ seo_report.total_score }}<small style="font-size:16px;color:var(--muted)">/100</small></span></div>
+      <div class="bar"><i style="width: {{ seo_report.total_score }}%"></i></div>
+      <p style="margin-top:16px"><a class="btn btn-sm btn-mint" href="{% url 'seo' %}">AI Review & tối ưu SEO</a></p>
+    </div>
+    <div class="card">
+      <h3>Lối tắt</h3>
+      <p class="card-sub">Các việc thường làm</p>
+      <div class="stack" style="gap:8px">
+        <a class="btn" href="{% url 'assistant' %}">Hỏi AI Assistant</a>
+        <a class="btn" href="{% url 'template_gallery' %}">Đổi template</a>
+        <a class="btn" href="{% url 'analytics' %}">Xem Analytics</a>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

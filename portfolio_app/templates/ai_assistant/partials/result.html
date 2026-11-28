@@ -1,0 +1,17 @@
+{% if error %}
+<div class="form-error">{{ error }}</div>
+{% else %}
+<div class="ai-result" id="assistant-text">{{ result }}</div>
+<div class="page-actions" style="margin-top:12px">
+  <button class="btn btn-sm" type="button" data-copy="#assistant-text">Sao chép</button>
+  {% if mode == "headline" or mode == "bio" %}
+  <form hx-post="{% url 'assistant_apply' %}" hx-target="#assistant-applied" style="display:inline">
+    {% csrf_token %}
+    <input type="hidden" name="target" value="{{ mode }}">
+    <input type="hidden" name="text" value="{{ result }}">
+    <button class="btn btn-sm btn-mint" type="submit">Áp dụng vào {% if mode == "headline" %}Headline{% else %}phần giới thiệu{% endif %}</button>
+  </form>
+  {% endif %}
+</div>
+<div id="assistant-applied" style="margin-top:10px"></div>
+{% endif %}

@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>{% include "themes/_head.html" %}</head>
+<body class="t1">
+<div class="wrap">
+  <div class="tag">Minimalist Clean</div>
+  <header>
+    <h1>{{ portfolio_data.contact.full_name }}</h1>
+    <p class="headline">{{ portfolio_data.headline }}</p>
+    <p class="bio">{{ portfolio_data.bio }}</p>
+    <div class="contact">
+      {% if portfolio_data.contact.email %}<span>{{ portfolio_data.contact.email }}</span>{% endif %}
+      {% if portfolio_data.contact.phone %}<span>{{ portfolio_data.contact.phone }}</span>{% endif %}
+    </div>
+  </header>
+
+  <section>
+    <h2>Dự án tiêu biểu</h2>
+    {% for proj in portfolio_data.projects %}
+    <article class="proj">
+      <h3>{{ proj.title }}</h3>
+      <p>{{ proj.description }}</p>
+      {% if proj.image %}<img class="pf-proj-img" src="{{ proj.image.url }}" alt="{{ proj.image_alt }}">{% endif %}
+      <span class="pf-chip">{{ proj.tech_stack }}</span>
+      <div class="links">
+        {% if proj.demo_url %}<a href="{{ proj.demo_url }}" target="_blank" rel="noopener">Live demo</a>{% endif %}
+        {% if proj.source_url %}<a href="{{ proj.source_url }}" target="_blank" rel="noopener">Source</a>{% endif %}
+      </div>
+    </article>
+    {% endfor %}
+  </section>
+
+  <section>
+    <h2>Kỹ năng</h2>
+    <div class="skills">
+      {% for skill in portfolio_data.skills %}<span class="skill">{{ skill.name }} · {{ skill.proficiency }}%</span>{% endfor %}
+    </div>
+  </section>
+
+  {% if portfolio_data.certificates %}
+  <section>
+    <h2>Chứng chỉ</h2>
+    {% for cert in portfolio_data.certificates %}
+    <div class="cert"><strong>{{ cert.name }}</strong> — {{ cert.issuer }}</div>
+    {% endfor %}
+  </section>
+  {% endif %}
+</div>
+</body>
+</html>

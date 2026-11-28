@@ -1,0 +1,12 @@
+{% extends "components/crud_list.html" %}
+{% block page_title %}Certificates{% endblock %}
+{% block heading %}Certificates{% endblock %}
+{% block subheading %}Chứng chỉ và khóa học đã hoàn thành.{% endblock %}
+{% block add_url %}{% url 'certificate_create' %}{% endblock %}
+{% block edit_url %}{% url 'certificate_edit' item.pk %}{% endblock %}
+{% block delete_url %}{% url 'certificate_delete' item.pk %}{% endblock %}
+{% block item %}
+<h4>{{ item.name }}</h4>
+<p>{{ item.issuer }}{% if item.issue_date %} · {{ item.issue_date|date:"d/m/Y" }}{% endif %}</p>
+{% if item.credential_url %}<p><a href="{{ item.credential_url }}" target="_blank" rel="noopener">Xác thực chứng chỉ</a></p>{% endif %}
+{% endblock %}

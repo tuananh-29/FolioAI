@@ -1,0 +1,17 @@
+{% extends "base_app.html" %}
+{% block title %}Thông tin cá nhân{% endblock %}
+{% block content %}
+<div class="page-head"><div><h1>Thông tin cá nhân</h1><p>Thông tin này hiển thị ở đầu portfolio của bạn.</p></div></div>
+<form method="post" enctype="multipart/form-data" class="cols cols-even">
+  {% csrf_token %}
+  <div class="card">
+    <h3>Tài khoản</h3><p class="card-sub">Họ tên, liên hệ và ảnh đại diện.</p>
+    {% with form=user_form %}{% include "components/form_fields.html" %}{% endwith %}
+  </div>
+  <div class="card">
+    <h3>Giới thiệu</h3><p class="card-sub">Headline và phần giới thiệu bản thân.</p>
+    {% with form=portfolio_form %}{% include "components/form_fields.html" %}{% endwith %}
+    <button class="btn btn-primary" type="submit">Lưu thay đổi</button>
+  </div>
+</form>
+{% endblock %}

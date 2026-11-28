@@ -1,0 +1,22 @@
+{% extends "base_app.html" %}
+{% block title %}Template Gallery{% endblock %}
+{% block content %}
+<div class="page-head"><div><h1>Template Gallery</h1><p>Mỗi template hiển thị đúng dữ liệu của bạn. Đổi giao diện không làm mất nội dung.</p></div></div>
+<div class="gallery">
+  {% for t in themes %}
+  <div class="gallery-card {% if portfolio.template_choice == t.code %}current{% endif %}">
+    <div class="thumb"><iframe src="{% url 'internal_preview_view' %}?theme={{ t.code }}" title="{{ t.label }}" loading="lazy" tabindex="-1"></iframe></div>
+    <div class="gallery-body">
+      <h4>{{ t.label }}{% if portfolio.template_choice == t.code %}<span class="chip chip-mint">Đang dùng</span>{% endif %}</h4>
+      <p>{{ t.note }}</p>
+      <div class="page-actions">
+        <a class="btn btn-sm" href="{% url 'internal_preview_view' %}?theme={{ t.code }}" target="_blank" rel="noopener">Xem full</a>
+        {% if portfolio.template_choice != t.code %}
+        <form method="post" action="{% url 'apply_template' %}">{% csrf_token %}<input type="hidden" name="template_choice" value="{{ t.code }}"><button class="btn btn-sm btn-primary" type="submit">Dùng template này</button></form>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+  {% endfor %}
+</div>
+{% endblock %}

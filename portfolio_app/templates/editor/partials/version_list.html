@@ -1,0 +1,16 @@
+<div id="version-list-box">
+  {% for v in versions %}
+  <div class="row-item">
+    <div>
+      <h4>{{ v.version_name }}</h4>
+      <p>{{ v.created_at|date:"d/m/Y H:i:s" }}{% if v.counts %} · {{ v.counts.projects }} dự án · {{ v.counts.skills }} kỹ năng · {{ v.counts.certificates }} chứng chỉ{% endif %}</p>
+    </div>
+    <div class="row-actions">
+      <button class="btn btn-sm" hx-post="{% url 'restore_snapshot_htmx' v.id %}"
+              hx-confirm="Khôi phục toàn bộ Portfolio về phiên bản '{{ v.version_name }}'?">Khôi phục</button>
+    </div>
+  </div>
+  {% empty %}
+  <div class="empty">Chưa có bản Snapshot nào.</div>
+  {% endfor %}
+</div>

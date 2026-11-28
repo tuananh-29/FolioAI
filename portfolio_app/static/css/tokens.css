@@ -1,0 +1,22 @@
+/* Folio AI — design tokens */
+:root {
+  --bg: #fbfaf6;
+  --surface: #ffffff;
+  --ink: #16181a;
+  --ink-soft: #4a4f55;
+  --muted: #8a8f96;
+  --line: #e7e5de;
+  --line-strong: #d6d3c9;
+  --mint: #3fd8c0;
+  --mint-ink: #0b6b5d;
+  --mint-soft: #dcf7f1;
+  --warn: #b7791f;
+  --warn-soft: #fbf1dc;
+  --danger: #b4372f;
+  --danger-soft: #fbe8e6;
+  --radius: 14px;
+  --radius-sm: 10px;
+  --radius-pill: 999px;
+  --font: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+}

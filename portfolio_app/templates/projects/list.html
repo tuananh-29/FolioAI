@@ -1,0 +1,16 @@
+{% extends "components/crud_list.html" %}
+{% block page_title %}Projects{% endblock %}
+{% block heading %}Projects{% endblock %}
+{% block subheading %}Dự án nổi bật hiển thị trên portfolio.{% endblock %}
+{% block add_url %}{% url 'project_create' %}{% endblock %}
+{% block edit_url %}{% url 'project_edit' item.pk %}{% endblock %}
+{% block delete_url %}{% url 'project_delete' item.pk %}{% endblock %}
+{% block item %}
+<h4>{{ item.title }}</h4>
+<p>{{ item.description|truncatechars:160 }}</p>
+<div class="meta">
+  <span class="chip">{{ item.tech_stack }}</span>
+  {% if item.demo_url %}<span class="chip chip-mint">Có demo</span>{% endif %}
+  {% if item.image_alt %}<span class="chip chip-mint">Có Alt ảnh</span>{% else %}<span class="chip chip-warn">Thiếu Alt ảnh</span>{% endif %}
+</div>
+{% endblock %}

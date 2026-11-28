@@ -1,0 +1,13 @@
+{% extends "base_app.html" %}
+{% block title %}{{ label }}{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div><h1>{% if instance %}Sửa{% else %}Thêm{% endif %} {{ label|lower }}</h1></div>
+  <div class="page-actions"><a class="btn" href="{% block back_url %}{% endblock %}">Quay lại</a></div>
+</div>
+<form method="post" enctype="multipart/form-data" class="card" style="max-width:720px">
+  {% csrf_token %}
+  {% include "components/form_fields.html" %}
+  <button class="btn btn-primary" type="submit">Lưu</button>
+</form>
+{% endblock %}

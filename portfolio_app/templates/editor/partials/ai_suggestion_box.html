@@ -1,0 +1,25 @@
+<div class="ai-box">
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+    <strong>Nhận xét từ Gemini AI Recruiter</strong>
+    <span class="chip chip-dark">Structured JSON</span>
+  </div>
+  <p style="color:var(--ink-soft);font-size:13.5px">{{ ai.critique }}</p>
+
+  <p style="margin-top:12px;font-size:13px;font-weight:600;color:var(--danger)">Dẫn chứng/số liệu còn thiếu</p>
+  <ul style="margin:6px 0 14px;padding-left:18px;font-size:13px;color:var(--danger)">
+    {% for m in ai.missing_metrics %}<li>{{ m }}</li>{% endfor %}
+  </ul>
+
+  <form hx-post="{% url 'apply_ai_suggestion_htmx' project.id %}" hx-target="#seo-score-container" hx-swap="outerHTML">
+    {% csrf_token %}
+    <div class="field"><label>Headline gợi ý</label><input class="input" type="text" name="suggested_headline" value="{{ ai.suggested_headline }}"></div>
+    <div class="field"><label>Mô tả dự án viết lại (chuẩn STAR, có số liệu)</label><textarea class="input" name="improved_description" rows="4">{{ ai.improved_description }}</textarea></div>
+    <div class="grid-2">
+      <div class="field"><label>Meta Title</label><input class="input" type="text" name="suggested_meta_title" value="{{ ai.suggested_meta_title }}"></div>
+      <div class="field"><label>Thẻ Alt ảnh</label><input class="input" type="text" name="suggested_image_alt" value="{{ ai.suggested_image_alt }}"></div>
+    </div>
+    <input type="hidden" name="suggested_meta_description" value="{{ ai.suggested_meta_description }}">
+    <input type="hidden" name="suggested_keywords" value="{{ ai.suggested_keywords }}">
+    <button type="submit" class="btn btn-mint btn-block">Áp dụng gợi ý AI và chấm lại điểm SEO</button>
+  </form>
+</div>

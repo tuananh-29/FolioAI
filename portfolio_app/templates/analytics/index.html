@@ -1,0 +1,34 @@
+{% extends "base_app.html" %}
+{% block title %}Analytics{% endblock %}
+{% block head %}<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>{% endblock %}
+{% block content %}
+<div class="page-head"><div><h1>Analytics</h1><p>Lượt xem portfolio công khai của bạn.</p></div></div>
+<div class="stats">
+  <div class="stat"><small>7 ngày</small><b>{{ total_7d }}</b></div>
+  <div class="stat"><small>30 ngày</small><b>{{ total_30d }}</b></div>
+  <div class="stat"><small>Tổng lượt xem</small><b>{{ total_all }}</b></div>
+  <div class="stat"><small>IP khác nhau</small><b>{{ unique_ips }}</b></div>
+</div>
+<div class="stack">
+  <div class="card"><h3>Lượt xem theo ngày (30 ngày)</h3><p class="card-sub">Mỗi lượt truy cập /u/{{ portfolio.slug }}/ được ghi nhận.</p><canvas id="analyticsChart" height="110"></canvas></div>
+  <div class="card">
+    <h3>Truy cập gần đây</h3><p class="card-sub">10 lượt mới nhất.</p>
+    <table class="table">
+      <thead><tr><th>Thời gian</th><th>IP</th><th>Thiết bị</th></tr></thead>
+      <tbody>
+        {% for v in recent %}<tr><td>{{ v.viewed_at|date:"d/m/Y H:i" }}</td><td>{{ v.viewer_ip|default:"—" }}</td><td>{{ v.user_agent|truncatechars:70 }}</td></tr>
+        {% empty %}<tr><td colspan="3"><div class="empty">Chưa có lượt xem.</div></td></tr>{% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}
+{% block scripts %}
+<script>
+  new Chart(document.getElementById("analyticsChart"), {
+    type: "line",
+    data: { labels: {{ chart_labels_json|safe }}, datasets: [{ label: "Lượt xem", data: {{ chart_values_json|safe }}, borderColor: "#16181a", backgroundColor: "rgba(63,216,192,.18)", borderWidth: 2, fill: true, tension: .35, pointRadius: 2 }] },
+    options: { plugins: { legend: { display: false } }, scales: { y: { beginAtZero: true, ticks: { precision: 0 } } } }
+  });
+</script>
+{% endblock %}

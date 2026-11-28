@@ -1,0 +1,21 @@
+{% extends "base_app.html" %}
+{% block title %}{% block page_title %}{% endblock %}{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div><h1>{% block heading %}{% endblock %}</h1><p>{% block subheading %}{% endblock %}</p></div>
+  <div class="page-actions"><a class="btn btn-primary" href="{% block add_url %}{% endblock %}">Thêm mới</a></div>
+</div>
+<div class="card">
+  {% for item in items %}
+  <div class="row-item">
+    <div>{% block item %}{% endblock %}</div>
+    <div class="row-actions">
+      <a class="btn btn-sm" href="{% block edit_url %}{% endblock %}">Sửa</a>
+      <form method="post" action="{% block delete_url %}{% endblock %}" onsubmit="return confirm('Xóa mục này?');">{% csrf_token %}<button class="btn btn-sm btn-danger" type="submit">Xóa</button></form>
+    </div>
+  </div>
+  {% empty %}
+  <div class="empty">Chưa có dữ liệu. Hãy bấm "Thêm mới" để bắt đầu.</div>
+  {% endfor %}
+</div>
+{% endblock %}

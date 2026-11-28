@@ -1,0 +1,15 @@
+<div id="seo-score-container" class="card">
+  <div class="score">
+    <span class="score-num {% if seo_report.total_score >= 85 %}score-ok{% else %}score-low{% endif %}">{{ seo_report.total_score }}<small style="font-size:16px;color:var(--muted)">/100</small></span>
+    <div><h3 style="margin:0">Điểm SEO</h3><span class="chip {% if seo_report.total_score >= 85 %}chip-mint{% else %}chip-warn{% endif %}">{{ seo_report.grade }}</span></div>
+  </div>
+  {% if just_upgraded %}
+  <div class="message" style="margin-bottom:12px">Đã áp dụng gợi ý của AI. Meta Title, Description, Alt ảnh và nội dung dự án đã được cập nhật.</div>
+  {% endif %}
+  {% for item in seo_report.breakdown %}
+  <div class="seo-line">
+    <div><strong>{% if item.ok %}Đạt{% else %}Cần cải thiện{% endif %} · {{ item.criteria }}</strong><small>{{ item.detail }}</small></div>
+    <span class="pts {% if item.ok %}score-ok{% else %}score-low{% endif %}">{{ item.points }}</span>
+  </div>
+  {% endfor %}
+</div>

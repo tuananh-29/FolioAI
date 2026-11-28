@@ -1,0 +1,18 @@
+{% extends "base_app.html" %}
+{% block title %}Settings{% endblock %}
+{% block content %}
+<div class="page-head"><div><h1>Settings</h1><p>Xuất bản, quyền riêng tư và bảo mật tài khoản.</p></div></div>
+<div class="cols cols-even">
+  <form class="card" hx-post="{% url 'update_settings_htmx' %}" hx-trigger="change" hx-swap="none">
+    {% csrf_token %}
+    <h3>Xuất bản & quyền riêng tư</h3><p class="card-sub">Thay đổi được lưu ngay khi bạn bật/tắt.</p>
+    {% include "components/settings_fields.html" %}
+  </form>
+  <form class="card" method="post">
+    {% csrf_token %}
+    <h3>Đổi mật khẩu</h3><p class="card-sub">Dùng mật khẩu mạnh và không trùng với dịch vụ khác.</p>
+    {% with form=password_form %}{% include "components/form_fields.html" %}{% endwith %}
+    <button class="btn btn-primary" type="submit">Cập nhật mật khẩu</button>
+  </form>
+</div>
+{% endblock %}
